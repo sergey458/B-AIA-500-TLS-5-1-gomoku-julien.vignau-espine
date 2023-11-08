@@ -17,16 +17,30 @@ enum stone {
     ELSE = 3
 };
 
-struct square_board {
+struct position {
     int x;
     int y;
+    position(int init_x, int init_y) : x(init_x), y(init_y) {};
+
+    bool operator==(const position& other) const {
+        return (x == other.x) && (y == other.y);
+    }
+
+    bool operator!=(const position& other) const {
+        return !(*this == other);
+    }
+};
+
+struct square_board {
+    position _pos;
     stone _stone;
-    square_board(int init_x, int init_y, stone init_stone) : x(init_x), y(init_y), _stone(init_stone) {};
+    square_board(int init_x, int init_y, stone init_stone) : _pos(init_x, init_y), _stone(init_stone) {};
 };
 
 class board {
     private:
         std::vector<std::vector<stone>> _board;
+        int _size;
     public:
         /**
          * @brief Construct a new board object
@@ -54,6 +68,14 @@ class board {
          * @param square 
          */
         void set_square(square_board square);
+
+        /**
+         * @brief Get the size of the board
+         * 
+         * @return int 
+         */
+        int get_size(void);
+
         ~board();
 };
 

@@ -15,11 +15,12 @@ board::board(int size) {
         }
         _board.push_back(tmp);
     }
+    _size = size;
 }
 
 void board::set_board(std::vector<square_board> *stones) {
     for (auto it = stones->begin(); it != stones->end(); it++) {
-        _board[it->x][it->y] = it->_stone;
+        _board[it->_pos.x][it->_pos.y] = it->_stone;
     }
 }
 
@@ -32,5 +33,9 @@ void board::restart(void) {
 }
 
 void board::set_square(square_board square) {
-    _board[square.x][square.y] = square._stone;
+    _board[square._pos.x][square._pos.y] = square._stone;
+}
+
+int board::get_size(void) {
+    return _size;
 }
