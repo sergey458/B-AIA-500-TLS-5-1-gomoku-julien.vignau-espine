@@ -39,3 +39,15 @@ void board::set_square(square_board square) {
 int board::get_size(void) {
     return _size;
 }
+
+stone board::get_stone(position pos) {
+    if (pos.x < 0 || pos.x >= _size || pos.y < 0 || pos.y >= _size)
+        return OUT_OF_BOUND;
+    return _board[pos.x][pos.y];
+}
+
+square_board board::get_square(position pos) {
+    if (pos.x < 0 || pos.x >= _size || pos.y < 0 || pos.y >= _size)
+        return square_board(pos.x, pos.y, OUT_OF_BOUND);
+    return square_board(pos.x, pos.y, this->get_stone(pos));
+}

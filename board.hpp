@@ -14,7 +14,8 @@ enum stone {
     NONE = 0,
     OWN = 1,
     OPPONENT = 2,
-    ELSE = 3
+    ELSE = 3,
+    OUT_OF_BOUND = 4
 };
 
 struct position {
@@ -29,12 +30,21 @@ struct position {
     bool operator!=(const position& other) const {
         return !(*this == other);
     }
+
+    position operator+(const position& other) const {
+        return position(x + other.x, y + other.y);
+    }
+    
+    position operator*(const int& other) const {
+        return position(x * other, y * other);
+    }
 };
 
 struct square_board {
     position _pos;
     stone _stone;
     square_board(int init_x, int init_y, stone init_stone) : _pos(init_x, init_y), _stone(init_stone) {};
+    square_board() : _pos(0, 0), _stone(NONE) {};
 };
 
 class board {
@@ -75,6 +85,22 @@ class board {
          * @return int 
          */
         int get_size(void);
+
+        /**
+         * @brief Get the stone object
+         * 
+         * @param pos 
+         * @return stone 
+         */
+        stone get_stone(position pos);
+
+        /**
+         * @brief Get the square object
+         * 
+         * @param pos 
+         * @return square_board 
+         */
+        square_board get_square(position pos);
 
         ~board();
 };
