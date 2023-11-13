@@ -37,10 +37,10 @@ int threat::update_threat(square_board *last_move)
             }
         }
     }
-    return (NOT_CONCERNED);
+    return (NOT_CONCERNED);//Should never happen
 }
 
-void threat::set_threat_type(int index, square_board *square)
+void threat::set_threat_type(int index, square_board *square) //Useless ?
 {
     if (square->_stone == NONE)
         this->_threat_type[index] = false;
@@ -48,4 +48,14 @@ void threat::set_threat_type(int index, square_board *square)
         this->_threat_type[index] = true;
         this->_threat_level++;
     }
+}
+
+void threat::kill_threat(void)
+{
+    this->_threat_level = DEAD_THREAT;
+}
+
+int threat::get_threat_level(void)
+{
+    return this->_threat_level;
 }

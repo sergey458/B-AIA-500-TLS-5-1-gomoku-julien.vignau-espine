@@ -35,6 +35,16 @@ void board::restart(void) { //Might not be working anymore
 
 void board::set_square(square_board square) {
     _board[square._pos.x][square._pos.y].first = square._stone;
+    for (auto it = _board[square._pos.x][square._pos.y].second.begin(); it != _board[square._pos.x][square._pos.y].second.end(); it++) {
+        int tmp = it->update_threat(&square);
+        if (tmp == NO_LONGER_A_THREAT)
+            it->kill_threat();
+        else if (tmp == STILL_A_THREAT) 
+            continue;
+        else //(tmp == NOT_CONCERNED)
+            continue; //Should remove the threat from the square but won't do it for optimization
+    }
+    find_threat(&square);
 }
 
 int board::get_size(void) {
@@ -53,17 +63,14 @@ square_board board::get_square(position pos) {
     return square_board(pos.x, pos.y, this->get_stone(pos));
 }
 
-void board::update_threat(square_board *last_move)
-{
-    for (auto it = this->_threat.rbegin(); it != this->_threat.rend(); ++it) {
-        if (it->update_threat(last_move) == NO_LONGER_A_THREAT) {
-            auto index = std::distance(this->_threat.begin(), it.base() - 1);
-            this->_threat.erase(this->_threat.begin() + index);
+void board::remove_dead_threats(void) {
+    for (auto it = _threat.begin(); it != _threat.end(); it++) {
+        if (it->get_threat_level() == DEAD_THREAT) {
+            _threat.erase(it);
         }
     }
 }
 
-//TODO: verify if the get_threat function call are with the correct position
 void board::find_threat(square_board *last_move) {
     this->get_threat(last_move, position(0, -1), position(0, 1));
     this->get_threat(last_move, position(-1, 0), position(1, 0));
@@ -78,7 +85,6 @@ void board::get_threat(square_board *last_move, position vector_one, position ve
         line[4 + i] = this->get_square((last_move->_pos + (vector_two * i)));
     }
     line[4] = this->get_square(last_move->_pos);
-    // If 5 in a row are == to last_move->_stone or NONE, create a threat using create_threat
     for (int i = 0; i < 5; i++) {
         if (line[i]._stone == line[i + 1]._stone && line[i + 1]._stone == line[i + 2]._stone && line[i + 2]._stone == line[i + 3]._stone && line[i + 3]._stone == line[i + 4]._stone) {
             if (line[i]._stone == last_move->_stone || line[i]._stone == NONE) {
@@ -96,4 +102,9 @@ void board::create_threat(square_board *a, square_board *b, square_board *c, squ
             return;
     }
     this->_threat.push_back(new_threat);
+    this->_board[a->_pos.x][a->_pos.y].second.push_back(new_threat);
+    this->_board[b->_pos.x][b->_pos.y].second.push_back(new_threat);
+    this->_board[c->_pos.x][c->_pos.y].second.push_back(new_threat);
+    this->_board[d->_pos.x][d->_pos.y].second.push_back(new_threat);
+    this->_board[e->_pos.x][e->_pos.y].second.push_back(new_threat);
 }

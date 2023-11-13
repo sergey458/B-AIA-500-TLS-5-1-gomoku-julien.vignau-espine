@@ -68,19 +68,14 @@ class board {
          */
         square_board get_square(position pos);
 
+        void remove_dead_threats(void);
+
         /**
          * @brief Find all threat that can be created from the last_move
          * 
          * @param last_move 
          */
         void find_threat(square_board *last_move);
-
-        /**
-         * @brief Update the threat vector
-         * 
-         * @param last_move 
-         */
-        void update_threat(square_board *last_move);
 
         /**
          * @brief Get the threat object

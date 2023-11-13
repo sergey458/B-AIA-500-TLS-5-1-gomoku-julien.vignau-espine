@@ -11,9 +11,11 @@
 #include <vector>
 #include "useful.hpp"
 
-const int NO_LONGER_A_THREAT = 0;
-const int STILL_A_THREAT = 1;
-const int NOT_CONCERNED = 2;
+constexpr int NO_LONGER_A_THREAT = 0;
+constexpr int STILL_A_THREAT = 1;
+constexpr int NOT_CONCERNED = 2;
+
+constexpr int DEAD_THREAT = -1;
 
 class threat {
     private:
@@ -25,11 +27,16 @@ class threat {
         threat(square_board *a, square_board *b, square_board *c, square_board *d, square_board *e, stone player_team);
         int update_threat(square_board *last_move);
         void set_threat_type(int index, square_board *square);
+        void kill_threat(void);
+        int get_threat_level(void);
 
     bool operator==(const threat& other) const {
         if (this->_pos[0] == other._pos[0] && this->_pos[1] == other._pos[1])
             return true;
         return false;
+    }
+    bool operator!=(const threat& other) const {
+        return !(*this == other);
     }
 };
 
