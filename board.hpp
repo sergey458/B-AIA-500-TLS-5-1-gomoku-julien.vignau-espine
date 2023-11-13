@@ -12,6 +12,8 @@
 #include "useful.hpp"
 #include "threat.hpp"
 
+constexpr int basic_board_size = 20;
+
 class board {
     private:
         std::vector<threat> _threat;
@@ -24,6 +26,9 @@ class board {
          * @param size 
          */
         board(int size = 20);
+
+        //resize the board
+        void board_resize(int size);
 
         /**
          * @brief Set the board using the given stones
@@ -97,6 +102,8 @@ class board {
          * @param player_team 
          */
         void create_threat(square_board *a, square_board *b, square_board *c, square_board *d, square_board *e, stone player_team);
+
+        position get_best_move();
 
         ~board();
 };

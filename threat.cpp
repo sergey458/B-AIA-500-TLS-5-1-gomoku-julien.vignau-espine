@@ -57,5 +57,7 @@ void threat::kill_threat(void)
 
 int threat::get_threat_level(void)
 {
-    return this->_threat_level;
+    if (this->_threat_level == DEAD_THREAT)
+        return DEAD_THREAT;
+    return this->_threat_level * 100;
 }

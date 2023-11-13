@@ -33,6 +33,43 @@ void board::restart(void) { //Might not be working anymore
     }
 }
 
+void board::board_resize(int size)
+{
+    _board.clear();
+    _threat.clear();
+    for (int i = 0; i < size; i++) {
+        std::vector<std::pair<stone, std::vector<threat>>> tmp;
+        for (int j = 0; j < size; j++) {
+            tmp.push_back(std::make_pair(NONE, std::vector<threat>()));
+        }
+        _board.push_back(tmp);
+    }
+    _size = size;
+
+}
+
+position board::get_best_move(void) {
+    int best_score = 0;
+    position best_pos(0, 0);
+    //Iterate through the board and and add the value of all threat_value
+    for (int i = 0; i < _size; i++) {
+        for (int j = 0; j < _size; j++) {
+            position pos(i, j);
+            if (_board[i][j].first == NONE) {
+                int score = 0;
+                for (auto it = _board[i][j].second.begin(); it != _board[i][j].second.end(); it++) {
+                    score += it->get_threat_level();
+                }
+                if (score > best_score) {
+                    best_score = score;
+                    best_pos = pos;
+                }
+            }
+        }
+    }
+    return best_pos;
+}
+
 void board::set_square(square_board square) {
     _board[square._pos.x][square._pos.y].first = square._stone;
     for (auto it = _board[square._pos.x][square._pos.y].second.begin(); it != _board[square._pos.x][square._pos.y].second.end(); it++) {
