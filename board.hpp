@@ -9,47 +9,13 @@
 #define BOARD_HPP_
 
 #include <vector>
-
-enum stone {
-    NONE = 0,
-    OWN = 1,
-    OPPONENT = 2,
-    ELSE = 3,
-    OUT_OF_BOUND = 4
-};
-
-struct position {
-    int x;
-    int y;
-    position(int init_x, int init_y) : x(init_x), y(init_y) {};
-
-    bool operator==(const position& other) const {
-        return (x == other.x) && (y == other.y);
-    }
-
-    bool operator!=(const position& other) const {
-        return !(*this == other);
-    }
-
-    position operator+(const position& other) const {
-        return position(x + other.x, y + other.y);
-    }
-    
-    position operator*(const int& other) const {
-        return position(x * other, y * other);
-    }
-};
-
-struct square_board {
-    position _pos;
-    stone _stone;
-    square_board(int init_x, int init_y, stone init_stone) : _pos(init_x, init_y), _stone(init_stone) {};
-    square_board() : _pos(0, 0), _stone(NONE) {};
-};
+#include "useful.hpp"
+#include "threat.hpp"
 
 class board {
     private:
-        std::vector<std::vector<stone>> _board;
+        std::vector<threat> _threat;
+        std::vector<std::vector<std::pair<stone, std::vector<threat>>>> _board;
         int _size;
     public:
         /**
@@ -101,6 +67,41 @@ class board {
          * @return square_board 
          */
         square_board get_square(position pos);
+
+        /**
+         * @brief Find all threat that can be created from the last_move
+         * 
+         * @param last_move 
+         */
+        void find_threat(square_board *last_move);
+
+        /**
+         * @brief Update the threat vector
+         * 
+         * @param last_move 
+         */
+        void update_threat(square_board *last_move);
+
+        /**
+         * @brief Get the threat object
+         * 
+         * @param last_move
+            * @param dir1
+            * @param dir2
+         */
+        void get_threat(square_board *last_move, position, position);
+
+        /**
+         * @brief Create all threats that can be created from the given square
+         * 
+         * @param square a 
+         * @param square b 
+         * @param square c 
+         * @param square d 
+         * @param square e 
+         * @param player_team 
+         */
+        void create_threat(square_board *a, square_board *b, square_board *c, square_board *d, square_board *e, stone player_team);
 
         ~board();
 };
