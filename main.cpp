@@ -80,6 +80,8 @@ int main(int ac, char **av)
                     std::cout << "PASS" << std::endl;
                 else
                     std::cout << best_move.x << "," << best_move.y << std::endl;
+            } else if (split[0] == "ABOUT") {
+                std::cout << "name=\"Gomoku\", version=\"1.0\", author=\"Ratio ?\"" << std::endl;
             }
         }
     }
