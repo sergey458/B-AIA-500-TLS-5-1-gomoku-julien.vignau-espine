@@ -31,7 +31,7 @@ std::vector<std::string> split_string(std::string s, char c)
 int main(int ac, char **av)
 {
     board board(basic_board_size);
-    int stop = false;
+    bool stop = false;
     while (stop == false) {
         std::string input;
         std::getline(std::cin, input);
@@ -51,7 +51,24 @@ int main(int ac, char **av)
             } else if (split[0] == "BEGIN") {
                 square_board square(10, 10, OWN); //Hard coded for now
                 board.set_square(square);
-                std::cout << "10,10" << std::endl;
+                std::cout << "10,10" << std::endl; //Hard coded for now
+            } else if (split[0] == "BOARD") {
+                bool mini_stop = false;
+                while (mini_stop == false) {
+                    std::string input2;
+                    std::getline(std::cin, input2);
+                    if (input2 == "DONE")
+                        mini_stop = true;
+                    else {
+                        std::vector<std::string> split2 = split_string(input2, ',');
+                        if (split2.size() == 3) {
+                            square_board square(std::stoi(split2[0]), std::stoi(split2[1]), static_cast<stone>(std::stoi(split2[2])));
+                            board.set_square(square);
+                        }
+                    }
+                }
+                position best_move = board.get_best_move();
+                std::cout << best_move.x << "," << best_move.y << std::endl;
             }
         }
     }
