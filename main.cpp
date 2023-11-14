@@ -41,13 +41,21 @@ int main(int ac, char **av)
             std::vector<std::string> split = split_string(input, ' ');
             if (split[0] == "START" && split.size() == 2) {
                 board.restart();
-                board.board_resize(std::stoi(split[1])); //Need to check if split[1] is an int
+                if (stoi(split[1]) <= 0)
+                    std::cout << "ERROR message - unsupported size or other error" << std::endl;
+                else {
+                    board.board_resize(std::stoi(split[1])); //Need to check if split[1] is an int
+                    std::cout << "OK - everything is good" << std::endl;
+                }
             } else if (split[0] == "TURN") {
                 std::vector<std::string> mini_split = split_string(split[1], ',');
                 square_board square(stoi(mini_split[0]), stoi(mini_split[1]), OPPONENT);
                 board.set_square(square);
                 position best_move = board.get_best_move();
-                std::cout << best_move.x << "," << best_move.y << std::endl;
+                if (best_move.x == -1 && best_move.y == -1)
+                    std::cout << "PASS" << std::endl;
+                else
+                    std::cout << best_move.x << "," << best_move.y << std::endl;
             } else if (split[0] == "BEGIN") {
                 square_board square(10, 10, OWN); //Hard coded for now
                 board.set_square(square);
@@ -68,7 +76,10 @@ int main(int ac, char **av)
                     }
                 }
                 position best_move = board.get_best_move();
-                std::cout << best_move.x << "," << best_move.y << std::endl;
+                if (best_move.x == -1 && best_move.y == -1)
+                    std::cout << "PASS" << std::endl;
+                else
+                    std::cout << best_move.x << "," << best_move.y << std::endl;
             }
         }
     }

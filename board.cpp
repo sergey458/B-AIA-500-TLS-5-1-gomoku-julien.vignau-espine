@@ -51,8 +51,8 @@ void board::board_resize(int size)
 }
 
 position board::get_best_move(void) {
-    int best_score = 0;
-    position best_pos(0, 0);
+    int best_score = -1;
+    position best_pos(-1, -1);
     //Iterate through the board and and add the value of all threat_value
     for (int i = 0; i < _size; i++) {
         for (int j = 0; j < _size; j++) {
