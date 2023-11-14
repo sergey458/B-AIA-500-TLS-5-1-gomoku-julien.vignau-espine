@@ -53,9 +53,11 @@ int main(int ac, char **av)
                 board.set_square(square);
                 position best_move = board.get_best_move();
                 if (best_move.x == -1 && best_move.y == -1)
-                    std::cout << "PASS" << std::endl;
-                else
+                    std::cout << "DEBUG did not find any move" << std::endl;
+                else {
                     std::cout << best_move.x << "," << best_move.y << std::endl;
+                    board.set_square(square_board(best_move.x, best_move.y, OWN));
+                }
             } else if (split[0] == "BEGIN") {
                 square_board square(10, 10, OWN); //Hard coded for now
                 board.set_square(square);
@@ -77,9 +79,11 @@ int main(int ac, char **av)
                 }
                 position best_move = board.get_best_move();
                 if (best_move.x == -1 && best_move.y == -1)
-                    std::cout << "PASS" << std::endl;
-                else
+                    std::cout << "DEBUG did not find any move" << std::endl;
+                else {
                     std::cout << best_move.x << "," << best_move.y << std::endl;
+                    board.set_square(square_board(best_move.x, best_move.y, OWN));
+                }
             } else if (split[0] == "ABOUT") {
                 std::cout << "name=\"Gomoku\", version=\"1.0\", author=\"Ratio ?\"" << std::endl;
             }
