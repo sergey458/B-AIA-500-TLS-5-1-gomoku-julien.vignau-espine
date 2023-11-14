@@ -29,6 +29,8 @@ class threat {
         void set_threat_type(int index, square_board *square);
         void kill_threat(void);
         int get_threat_level(void);
+        void display_threat(position);
+        stone get_player_team(void) {return _player_team;};
 
     bool operator==(const threat& other) const {
         if (this->_pos[0] == other._pos[0] && this->_pos[1] == other._pos[1])

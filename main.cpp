@@ -30,6 +30,8 @@ std::vector<std::string> split_string(std::string s, char c)
 
 int main(int ac, char **av)
 {
+    bool debug = false; //Must not be true on the final version as it add illegal output and accept illegal input to debug
+
     board board(basic_board_size);
     bool stop = false;
     while (stop == false) {
@@ -44,7 +46,7 @@ int main(int ac, char **av)
                 if (stoi(split[1]) <= 0)
                     std::cout << "ERROR" << std::endl;
                 else {
-                    board.board_resize(std::stoi(split[1])); //Need to check if split[1] is an int
+                    board.board_resize(std::stoi(split[1]));
                     std::cout << "OK" << std::endl;
                 }
             } else if (split[0] == "TURN") {
@@ -63,12 +65,16 @@ int main(int ac, char **av)
                 board.set_square(square);
                 std::cout << "10,10" << std::endl; //Hard coded for now
             } else if (split[0] == "BOARD") {
-                bool mini_stop = false;
+                int mini_stop = false;
                 while (mini_stop == false) {
                     std::string input2;
                     std::getline(std::cin, input2);
                     if (input2 == "DONE")
                         mini_stop = true;
+                    if (debug == true && input2 == "DONES") { //Debug
+                        mini_stop = 3;
+                        continue;
+                    }
                     else {
                         std::vector<std::string> split2 = split_string(input2, ',');
                         if (split2.size() == 3) {
@@ -77,6 +83,8 @@ int main(int ac, char **av)
                         }
                     }
                 }
+                if (debug == true && mini_stop == 3) //Debug
+                    continue;
                 position best_move = board.get_best_move();
                 if (best_move.x == -1 && best_move.y == -1)
                     std::cout << "DEBUG did not find any move" << std::endl;
@@ -85,7 +93,12 @@ int main(int ac, char **av)
                     board.set_square(square_board(best_move.x, best_move.y, OWN));
                 }
             } else if (split[0] == "ABOUT") {
-                std::cout << "name=\"Gomoku\", version=\"1.0\", author=\"Ratio ?\"" << std::endl;
+                std::cout << "name=\" IA pas d espoirs\", version=\"1.0\", author=\" IA pas d espoirs l equipe\"" << std::endl;
+            }
+            else if (debug == true && split[0] == "TT") //TT for Threat Testing  //Debug
+            {
+                std::vector<std::string> mini_split = split_string(split[1], ',');
+                board.display_threats_on(position(stoi(mini_split[0]), stoi(mini_split[1])));
             }
         }
     }

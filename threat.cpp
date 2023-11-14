@@ -7,6 +7,7 @@
 
 #include "threat.hpp"
 #include "board.hpp"
+#include "useful.hpp"
 
 threat::threat(square_board *a, square_board *b, square_board *c, square_board *d, square_board *e, stone player_team)
 {
@@ -29,6 +30,7 @@ int threat::update_threat(square_board *last_move)
     for (int i = 0; i < 5; i++) {
         if (this->_pos[i] == last_move->_pos) {
             if (this->_player_team != last_move->_stone) {
+                this->_threat_level = DEAD_THREAT;
                 return (NO_LONGER_A_THREAT);
             } else {
                 this->_threat_type[i] = true;
@@ -50,7 +52,7 @@ void threat::set_threat_type(int index, square_board *square) //Useless ?
     }
 }
 
-void threat::kill_threat(void)
+void threat::kill_threat(void) //Useless ?
 {
     this->_threat_level = DEAD_THREAT;
 }
@@ -59,5 +61,39 @@ int threat::get_threat_level(void)
 {
     if (this->_threat_level == DEAD_THREAT)
         return DEAD_THREAT;
-    return this->_threat_level * 100;
+    return this->_threat_level;
+}
+
+void threat::display_threat(position pos)
+{
+    std::cout << "Threat level: " << this->_threat_level << std::endl;
+    int smallest_y = pos.y;
+    int smallest_x = pos.x;    
+    for (int i = 0; i < 5; i++) {
+        if (this->_pos[i].y < smallest_y)
+            smallest_y = this->_pos[i].y;
+        if (this->_pos[i].x < smallest_x)
+            smallest_x = this->_pos[i].x;
+    }
+    for (int i = 0; i < 5; i++) {
+        for (int j = 0; j < 5; j++) {
+            bool found = false;
+            bool stone_is_none = true;
+            for (int k = 0; k < 5; k++) {
+                if (this->_pos[k].y == smallest_y + j && this->_pos[k].x == smallest_x + i) {
+                    if (this->_threat_type[k] == true)
+                        stone_is_none = false;
+                    found = true;
+                }
+            }
+            if (found == true && stone_is_none == false)
+                std::cout << "X";
+            else if (found == true && stone_is_none == true)
+                std::cout << "x";
+            else
+                std::cout << " ";
+            if (j == 4)
+                std::cout << std::endl;
+        }
+    }
 }

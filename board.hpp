@@ -104,8 +104,10 @@ class board {
          */
         void create_threat(square_board *a, square_board *b, square_board *c, square_board *d, square_board *e, stone player_team);
 
-        position get_best_move();
+        int evaluate_threat(std::vector<threat> *threats);
 
+        position get_best_move();
+        void display_threats_on(position pos);
         ~board();
 };
 
