@@ -5,8 +5,10 @@
 ** board
 */
 
-#include "../board.hpp"
+#include "board.hpp"
 #include <utility>
+
+board::~board() {}
 
 board::board(int size) {
     for (int i = 0; i < size; i++) {
@@ -64,6 +66,7 @@ position board::get_best_move(void) {
                     best_score = score;
                     best_pos = pos;
                 }
+                // std::cout << "DEBUG: pos: " << pos.x << "," << pos.y << " score: " << score << std::endl;
             }
         }
     }
@@ -115,7 +118,14 @@ void board::find_threat(square_board *last_move) {
     this->get_threat(last_move, position(-1, 1), position(1, -1));
 }
 
+bool is_ok_stone(stone _stone, stone player_team) {
+    if (_stone == player_team || _stone == NONE)
+        return true;
+    return false;
+}
+
 void board::get_threat(square_board *last_move, position vector_one, position vector_two) {
+    // std::cout << "DEBUG: Getting threat" << std::endl;
     square_board line[9];
     for (int i = 1; i < 5; i++) {
         line[i - 1] = this->get_square((last_move->_pos + (vector_one * i)));
@@ -123,7 +133,8 @@ void board::get_threat(square_board *last_move, position vector_one, position ve
     }
     line[4] = this->get_square(last_move->_pos);
     for (int i = 0; i < 5; i++) {
-        if (line[i]._stone == line[i + 1]._stone && line[i + 1]._stone == line[i + 2]._stone && line[i + 2]._stone == line[i + 3]._stone && line[i + 3]._stone == line[i + 4]._stone) {
+        // std::cout << "DEBUG: " << line[i]._stone << " " << line[i + 1]._stone << " " << line[i + 2]._stone << " " << line[i + 3]._stone << " " << line[i + 4]._stone << std::endl;
+        if (is_ok_stone(line[i]._stone, last_move->_stone) && is_ok_stone(line[i + 1]._stone, last_move->_stone) && is_ok_stone(line[i + 2]._stone, last_move->_stone) && is_ok_stone(line[i + 3]._stone, last_move->_stone) && is_ok_stone(line[i + 4]._stone, last_move->_stone)) {
             if (line[i]._stone == last_move->_stone || line[i]._stone == NONE) {
                 this->create_threat(&line[i], &line[i + 1], &line[i + 2], &line[i + 3], &line[i + 4], last_move->_stone);
             }
@@ -133,6 +144,7 @@ void board::get_threat(square_board *last_move, position vector_one, position ve
 
 void board::create_threat(square_board *a, square_board *b, square_board *c, square_board *d, square_board *e, stone player_team)
 {
+    // std::cout << "DEBUG: Creating threat" << std::endl;
     threat new_threat(a, b, c, d, e, player_team);
     for (auto it = this->_threat.begin(); it != this->_threat.end(); it++) {
         if (new_threat == *it)

@@ -9,6 +9,7 @@
 #define BOARD_HPP_
 
 #include <vector>
+#include <iostream>
 #include "useful.hpp"
 #include "threat.hpp"
 

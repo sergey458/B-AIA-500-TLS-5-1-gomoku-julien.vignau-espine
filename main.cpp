@@ -8,6 +8,7 @@
 #include "board.hpp"
 #include "useful.hpp"
 #include <iostream>
+#include <vector>
 
 
 std::vector<std::string> split_string(std::string s, char c)
@@ -42,7 +43,8 @@ int main(int ac, char **av)
                 board.restart();
                 board.board_resize(std::stoi(split[1])); //Need to check if split[1] is an int
             } else if (split[0] == "TURN") {
-                square_board square(stoi(split[1]), stoi(split[2]), OPPONENT);
+                std::vector<std::string> mini_split = split_string(split[1], ',');
+                square_board square(stoi(mini_split[0]), stoi(mini_split[1]), OPPONENT);
                 board.set_square(square);
                 position best_move = board.get_best_move();
                 std::cout << best_move.x << "," << best_move.y << std::endl;
