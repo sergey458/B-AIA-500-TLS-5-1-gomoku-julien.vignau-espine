@@ -9,24 +9,17 @@
 #define BOARD_HPP_
 
 #include <vector>
+#include <iostream>
+#include "useful.hpp"
+#include "threat.hpp"
 
-enum stone {
-    NONE = 0,
-    OWN = 1,
-    OPPONENT = 2,
-    ELSE = 3
-};
-
-struct square_board {
-    int x;
-    int y;
-    stone _stone;
-    square_board(int init_x, int init_y, stone init_stone) : x(init_x), y(init_y), _stone(init_stone) {};
-};
+constexpr int basic_board_size = 20;
 
 class board {
     private:
-        std::vector<std::vector<stone>> _board;
+        std::vector<threat> _threat;
+        std::vector<std::vector<std::pair<stone, std::vector<threat>>>> _board;
+        int _size;
     public:
         /**
          * @brief Construct a new board object
@@ -34,6 +27,9 @@ class board {
          * @param size 
          */
         board(int size = 20);
+
+        //resize the board
+        void board_resize(int size);
 
         /**
          * @brief Set the board using the given stones
@@ -54,6 +50,62 @@ class board {
          * @param square 
          */
         void set_square(square_board square);
+
+        /**
+         * @brief Get the size of the board
+         * 
+         * @return int 
+         */
+        int get_size(void);
+
+        /**
+         * @brief Get the stone object
+         * 
+         * @param pos 
+         * @return stone 
+         */
+        stone get_stone(position pos);
+
+        /**
+         * @brief Get the square object
+         * 
+         * @param pos 
+         * @return square_board 
+         */
+        square_board get_square(position pos);
+
+        void remove_dead_threats(void);
+
+        /**
+         * @brief Find all threat that can be created from the last_move
+         * 
+         * @param last_move 
+         */
+        void find_threat(square_board *last_move);
+
+        /**
+         * @brief Get the threat object
+         * 
+         * @param last_move
+            * @param dir1
+            * @param dir2
+         */
+        void get_threat(square_board *last_move, position, position);
+
+        /**
+         * @brief Create all threats that can be created from the given square
+         * 
+         * @param square a 
+         * @param square b 
+         * @param square c 
+         * @param square d 
+         * @param square e 
+         * @param player_team 
+         */
+        void create_threat(square_board *a, square_board *b, square_board *c, square_board *d, square_board *e, stone player_team);
+
+        position get_best_move();
+
         ~board();
 };
 
