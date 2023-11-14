@@ -42,10 +42,10 @@ int main(int ac, char **av)
             if (split[0] == "START" && split.size() == 2) {
                 board.restart();
                 if (stoi(split[1]) <= 0)
-                    std::cout << "ERROR message - unsupported size or other error" << std::endl;
+                    std::cout << "ERROR" << std::endl;
                 else {
                     board.board_resize(std::stoi(split[1])); //Need to check if split[1] is an int
-                    std::cout << "OK - everything is good" << std::endl;
+                    std::cout << "OK" << std::endl;
                 }
             } else if (split[0] == "TURN") {
                 std::vector<std::string> mini_split = split_string(split[1], ',');
