@@ -30,7 +30,7 @@ std::vector<std::string> split_string(std::string s, char c)
 
 int main(int ac, char **av)
 {
-    bool debug = false; //Must not be true on the final version as it add illegal output and accept illegal input to debug
+    bool debug = true; //Must not be true on the final version as it add illegal output and accept illegal input to debug
 
     board board(basic_board_size);
     bool stop = false;
@@ -65,6 +65,7 @@ int main(int ac, char **av)
                 board.set_square(square);
                 std::cout << "10,10" << std::endl; //Hard coded for now
             } else if (split[0] == "BOARD") {
+                board.restart();
                 int mini_stop = false;
                 while (mini_stop == false) {
                     std::string input2;
@@ -99,6 +100,11 @@ int main(int ac, char **av)
             {
                 std::vector<std::string> mini_split = split_string(split[1], ',');
                 board.display_threats_on(position(stoi(mini_split[0]), stoi(mini_split[1])));
+            } else if (debug == true && split[0] == "MAP") {
+                board.display_map();
+            } else if (debug == true && split[0] == "DT") {
+                std::vector<std::string> mini_split = split_string(split[1], ',');
+                board.display_threats(stoi(mini_split[0]), stoi(mini_split[1]));
             }
         }
     }

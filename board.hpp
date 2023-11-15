@@ -9,6 +9,7 @@
 #define BOARD_HPP_
 
 #include <vector>
+#include <memory>
 #include <iostream>
 #include "useful.hpp"
 #include "threat.hpp"
@@ -17,8 +18,8 @@ constexpr int basic_board_size = 20;
 
 class board {
     private:
-        std::vector<threat> _threat;
-        std::vector<std::vector<std::pair<stone, std::vector<threat>>>> _board;
+        std::vector<std::shared_ptr<threat>> _threat;
+        std::vector<std::vector<std::pair<stone, std::vector<std::shared_ptr<threat>>>>> _board;
         int _size;
     public:
         /**
@@ -104,10 +105,12 @@ class board {
          */
         void create_threat(square_board *a, square_board *b, square_board *c, square_board *d, square_board *e, stone player_team);
 
-        int evaluate_threat(std::vector<threat> *threats);
+        int evaluate_threat(std::vector<std::shared_ptr<threat>> *threats);
 
         position get_best_move();
-        void display_threats_on(position pos);
+        void display_threats_on(position pos); //Debug
+        void display_map(void); //Debug
+        void display_threats(int minimum_level, int maximum_level); //Debug
         ~board();
 };
 

@@ -31,15 +31,20 @@ int threat::update_threat(square_board *last_move)
         if (this->_pos[i] == last_move->_pos) {
             if (this->_player_team != last_move->_stone) {
                 this->_threat_level = DEAD_THREAT;
+                // std::cout << "DEBUG : threat killed" << last_move->_pos.x << "," << last_move->_pos.y << " stone:" << last_move->_stone << "|";
+                // std::cout << this->_pos[0].x << "," << this->_pos[0].y << " " << this->_pos[1].x << "," << this->_pos[1].y << " " << this->_pos[2].x << "," << this->_pos[2].y << " " << this->_pos[3].x << "," << this->_pos[3].y << " " << this->_pos[4].x << "," << this->_pos[4].y << std::endl;
                 return (NO_LONGER_A_THREAT);
             } else {
                 this->_threat_type[i] = true;
                 this->_threat_level++;
+                // std::cout << "DEBUG : threat updated" << last_move->_pos.x << "," << last_move->_pos.y << " stone:" << last_move->_stone << "|";
+                // std::cout << this->_pos[0].x << "," << this->_pos[0].y << " " << this->_pos[1].x << "," << this->_pos[1].y << " " << this->_pos[2].x << "," << this->_pos[2].y << " " << this->_pos[3].x << "," << this->_pos[3].y << " " << this->_pos[4].x << "," << this->_pos[4].y << std::endl;
+                // std::cout << "DEBUG : threat level: " << this->_threat_level << std::endl;
                 return (STILL_A_THREAT);
             }
         }
     }
-    return (NOT_CONCERNED);//Should never happen
+    return (NOT_CONCERNED); //Should never happen (Can't be called if the threat is not concerned)
 }
 
 void threat::set_threat_type(int index, square_board *square) //Useless ?
@@ -59,12 +64,10 @@ void threat::kill_threat(void) //Useless ?
 
 int threat::get_threat_level(void)
 {
-    if (this->_threat_level == DEAD_THREAT)
-        return DEAD_THREAT;
     return this->_threat_level;
 }
 
-void threat::display_threat(position pos)
+void threat::display_threat(position pos) //Debug
 {
     std::cout << "Threat level: " << this->_threat_level << std::endl;
     int smallest_y = pos.y;
