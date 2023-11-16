@@ -30,7 +30,7 @@ std::vector<std::string> split_string(std::string s, char c)
 
 int main(int ac, char **av)
 {
-    bool debug = true; //Must not be true on the final version as it add illegal output and accept illegal input to debug
+    bool debug = false; //Must not be true on the final version as it add illegal output and accept illegal input to debug
 
     board board(basic_board_size);
     bool stop = false;

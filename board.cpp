@@ -276,6 +276,7 @@ int board::evaluate_threat(std::vector<std::shared_ptr<threat>> *threats) {
     //     return 999993;
     // }
     // std::cout << "DEBUG We are calculating the score" << std::endl;
-    return (ally_threat_3_cnt * 1000 + ally_threat_2_cnt * 100 + ally_threat_1_cnt * 10 + enemy_threat_3_cnt * 1000 + enemy_threat_2_cnt * 100 + enemy_threat_1_cnt * 10);
+    
+    return (ally_threat_3_cnt * 1000 + ally_threat_2_cnt * 100 + ally_threat_1_cnt * 10 + enemy_threat_3_cnt * 999 + enemy_threat_2_cnt * 99 + enemy_threat_1_cnt * 9);
 }
 
