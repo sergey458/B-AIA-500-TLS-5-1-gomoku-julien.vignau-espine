@@ -1,26 +1,26 @@
 ##
 ## EPITECH PROJECT, 2023
-## B-AIA-500-TLS-5-1-gomoku-julien.vignau-espine
+## Gomoku
 ## File description:
-## Makefile
+## makefile
 ##
 
-SRCS := board.cpp main.cpp threat.cpp
+TARGET = pbrain-hikarunogomoku
 
-OBJS := $(SRCS:.cpp=.o)
+all: $(TARGET)
 
-TARGET := pbrain-gomoku-ai
-
-$(TARGET): $(OBJS)
-	g++ -o $@ $^
-
-%.o: %.cpp
-	g++ -c -o $@ $<
+.PHONY: $(TARGET)
+$(TARGET):
+	cmake -S . -B build
+	cmake --build build
 
 clean:
-	rm -f $(TARGET)
+	cmake --build build --target clean
 
 fclean: clean
-	rm -f $(OBJS)
+	echo "Remove the folder 'build' yourself"
 
 re: fclean all
+
+debug:
+	cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
