@@ -40,10 +40,12 @@ int error_handling_protocol(std::string input)
     std::vector<std::string> split = split_string(input, ' ');
 
     if (split[0] == "START") {
-        if (split.size() != 2)
+        if (split.size() != 2) {
+            std::cout << "ERROR" << std::endl;
             return 84;
+        }
         if (!isNumber(split[1])) {
-            std::cout << "ERROR message - unsupported size or other error" << std::endl;
+            std::cout << "ERROR" << std::endl;
             return 84;
         }
     }
@@ -122,8 +124,9 @@ int main(int ac, char **av)
     while (stop == false) {
         std::string input;
         std::getline(std::cin, input);
-        if (error_handling_protocol(input) == 84)
+        if (error_handling_protocol(input) == 84) {
             continue;
+        }
         if (input == "END")
             stop = true;
         else { // Add START , TURN and BEGIN
