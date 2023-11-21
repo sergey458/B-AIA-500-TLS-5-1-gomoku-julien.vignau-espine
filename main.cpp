@@ -27,6 +27,91 @@ std::vector<std::string> split_string(std::string s, char c)
     return split;
 }
 
+bool isNumber(std::string str)
+{
+    for (int i = 0; i < str.size(); i++)
+        if (!std::isdigit(str[i]))
+            return false;
+    return true;
+}
+
+int error_handling_protocol(std::string input)
+{
+    std::vector<std::string> split = split_string(input, ' ');
+
+    if (split[0] == "START") {
+        if (split.size() != 2)
+            return 84;
+        if (!isNumber(split[1])) {
+            std::cout << "ERROR message - unsupported size or other error" << std::endl;
+            return 84;
+        }
+    }
+    else if (split[0] == "TURN") {
+        if (split.size() != 2)
+            return 84;
+        std::vector<std::string> mini_split = split_string(split[1], ',');
+        if (!isNumber(mini_split[0]) || !isNumber(mini_split[1]))
+            return 84;
+    }
+    else if (split[0] == "BEGIN") {
+        if (split.size() != 1)
+            return 84;
+    }
+    else if (split[0] == "BOARD") {
+        if (split.size() != 1)
+            return 84;
+    }
+    else if (split[0] == "INFO") {
+        if (split.size() != 3)
+            return 84;
+    }
+    else if (split[0] == "END") {
+        if (split.size() != 1)
+            return 84;
+    }
+    else if (split[0] == "ABOUT") {
+        if (split.size() != 1)
+            return 84;
+    }
+    else if (split[0] == "RECTSTART") {
+        if (split.size() != 2)
+            return 84;
+        std::vector<std::string> mini_split = split_string(split[1], ',');
+        if (!isNumber(mini_split[0]) || !isNumber(mini_split[1])) {
+            std::cout << "ERROR message - rectangular board is not supported or other error" << std::endl;
+            return 84;
+        }
+    }
+    else if (split[0] == "RESTART") {
+        if (split.size() != 1)
+            return 84;
+    }
+    else if (split[0] == "TAKEBACK") {
+        if (split.size() != 2)
+            return 84;
+        std::vector<std::string> mini_split = split_string(split[1], ',');
+        if (!isNumber(mini_split[0]) || !isNumber(mini_split[1]))
+            return 84;
+    }
+    else if (split[0] == "PLAY") {
+        if (split.size() != 2)
+            return 84;
+        std::vector<std::string> mini_split = split_string(split[1], ',');
+        if (!isNumber(mini_split[0]) || !isNumber(mini_split[1]))
+            return 84;
+    }
+    else if (split[0] == "SWAP2BOARD") {
+        if (split.size() != 1)
+            return 84;
+    }
+    else {
+        return 84; // don't have a key-word in the beginning of the line
+    }
+    
+    return 0;
+}
+
 
 int main(int ac, char **av)
 {
@@ -37,6 +122,8 @@ int main(int ac, char **av)
     while (stop == false) {
         std::string input;
         std::getline(std::cin, input);
+        if (error_handling_protocol(input) == 84)
+            continue;
         if (input == "END")
             stop = true;
         else { // Add START , TURN and BEGIN
